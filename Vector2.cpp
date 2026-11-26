@@ -51,11 +51,15 @@ Vector Vector::operator*(Vector& v) {
 }
 
 Vector& Vector::operator+=(Vector& v) {
-    return Vector(x + v.x, y + v.y);
+	x += v.x;
+	y += v.y;
+	return *this;
 }
 
 Vector& Vector::operator-=(Vector& v) {
-    return Vector(x - v.x, y - v.y);
+    x -= v.x;
+	y -= v.y;
+	return *this;
 }
 
 // Negación de un vector
@@ -93,12 +97,21 @@ int main() {
 	
 	v3 = v1 * v2;
     cout << "Escalado en v2 de v1: " << v3 << endl;
-    
-    cin >> v1;
+	
+	v1 += v2;
+	
+	cout << "Suma de v1, v2 por asignacion a v1: " << v1 << endl;
+	
+	v1 -= v2;
+	
+	cout << "Resta de v1, v2 por asignacion a v1: " << v1 << endl;
+	
+	cin >> v1;
     cin >> v2;
     
 	cout << v1;
 	cout << endl << v2;
+	
     return 0;
 }
 
